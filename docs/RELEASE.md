@@ -2,7 +2,9 @@
 
 ## 自動で行うこと(GitHub Actions)
 - push / PR: 型検査、テスト、確認用APKのビルド(`ci.yml`)
-- `v1.0.0` 形式のタグ: テスト → 署名付きAAB → GitHub Releaseに添付 → Play内部テストへ送信(`release.yml`)
+- `v1.0.0` 形式のタグ: テスト → APK を GitHub Releases に添付(`release.yml`)。署名鍵が未登録ならテスト版(pre-release)。鍵があれば AAB も作り、Play の設定があれば内部テストへ送る
+
+現在の配布先は GitHub Releases。Google Play は Android 実機の確認待ちで保留(Issue #3)。
 
 ## 最初の一度だけ、本人が行うこと
 1. 署名鍵を作って登録する: `bash scripts/setup-release-secrets.sh`
