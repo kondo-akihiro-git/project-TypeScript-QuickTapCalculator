@@ -41,7 +41,7 @@ export function ButtonGrid({ buttons, currencyCode, editing, editLabel, addLabel
         )
       }
       // 追加ボタンは品物の管理中(と、品物が0件のとき)だけ出す
-      ListHeaderComponent={editing || buttons.length === 0 ? <TextButton label={addLabel} variant="primary" onPress={onAdd} /> : undefined}
+      ListHeaderComponent={editing || buttons.length === 0 ? <TextButton icon="plus" label={addLabel} variant="primary" onPress={onAdd} /> : undefined}
     />
   );
 }

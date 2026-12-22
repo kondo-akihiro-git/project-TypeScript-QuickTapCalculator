@@ -1,13 +1,12 @@
 import { router } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 
 import { ButtonGrid } from '../components/ButtonGrid';
 import { CalculatorDisplay } from '../components/CalculatorDisplay';
 import { ManualEntryModal } from '../components/ManualEntryModal';
 import { Screen } from '../components/Screen';
 import { TextButton } from '../components/TextButton';
-import { colors } from '../components/theme';
 import { useApp } from '../features/AppContext';
 import type { CustomButtonRecord } from '../features/buttons/buttonRepository';
 import { parseAmount } from '../utils/decimal';
@@ -16,7 +15,6 @@ export default function CalculatorScreen() {
   const { t, settings, buttons, total, lines, canUndo, addEntry, undo, clear } = useApp();
   const [editing, setEditing] = useState(false);
   const [manual, setManual] = useState(false);
-  const [showHint, setShowHint] = useState(true);
 
   const press = useCallback(
     (button: CustomButtonRecord) => {
@@ -26,7 +24,6 @@ export default function CalculatorScreen() {
       }
       const amount = parseAmount(button.amount);
       if (amount !== null) addEntry({ amount, id: button.id, name: button.name });
-      setShowHint(false);
     },
     [editing, addEntry],
   );
@@ -44,20 +41,20 @@ export default function CalculatorScreen() {
       actions={
         <View style={styles.headerActions}>
           <TextButton
+            icon={editing ? 'check' : 'pencil'}
             label={editing ? t('done') : t('editButtons')}
             variant={editing ? 'primary' : 'plain'}
             onPress={() => setEditing((v) => !v)}
           />
-          <TextButton label={t('settings')} onPress={() => router.push('/settings')} />
+          <TextButton icon="cog" label={t('settings')} onPress={() => router.push('/settings')} />
         </View>
       }
     >
-      <CalculatorDisplay label={t('total')} currencyCode={settings.currencyCode} total={total} lines={lines} />
-      {showHint && lines.length === 0 && <Text style={styles.hint}>{t('firstRunHint')}</Text>}
+      <CalculatorDisplay label={t('total')} currencyCode={settings.currencyCode} total={total} lines={lines} hint={t('firstRunHint')} />
       <View style={styles.operations}>
-        <TextButton label={t('undo')} onPress={undo} disabled={!canUndo} style={styles.operation} />
-        <TextButton label={t('clear')} onPress={confirmClear} disabled={!canUndo} style={styles.operation} />
-        <TextButton label={t('manualEntry')} onPress={() => setManual(true)} style={styles.operation} />
+        <TextButton icon="undo" label={t('undo')} onPress={undo} disabled={!canUndo} style={styles.operation} />
+        <TextButton icon="close" label={t('clear')} onPress={confirmClear} disabled={!canUndo} style={styles.operation} />
+        <TextButton icon="dialpad" label={t('manualEntry')} onPress={() => setManual(true)} style={styles.wide} />
       </View>
       <ButtonGrid
         buttons={buttons}
@@ -75,8 +72,8 @@ export default function CalculatorScreen() {
 
 const styles = StyleSheet.create({
   headerActions: { flexDirection: 'row', gap: 8 },
-  hint: { marginHorizontal: 16, marginTop: 8, color: colors.muted, fontSize: 15, textAlign: 'center' },
   // 長い訳語は単語の途中で折らず、次の行に送る
   operations: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 12, paddingTop: 10 },
   operation: { flexGrow: 1, paddingHorizontal: 12 },
+  wide: { flexBasis: '100%' },
 });

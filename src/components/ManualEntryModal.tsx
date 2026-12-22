@@ -28,8 +28,9 @@ export function ManualEntryModal({ onClose, onAdd }: Props) {
           </Text>
           <NumericKeypad onKey={(key) => setValue((v) => pressKey(v, key))} deleteLabel={t('deleteDigit')} />
           <View style={styles.actions}>
-            <TextButton label={t('cancel')} onPress={onClose} style={styles.action} />
+            <TextButton icon="close" label={t('cancel')} onPress={onClose} style={styles.action} />
             <TextButton
+              icon="plus"
               label={t('add')}
               variant="primary"
               disabled={amount === null}

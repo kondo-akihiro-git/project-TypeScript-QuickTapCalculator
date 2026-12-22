@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MAX_INTEGER_DIGITS, SCALE_DIGITS } from '../utils/decimal';
@@ -30,7 +31,11 @@ export function NumericKeypad({ onKey, deleteLabel }: { onKey: (key: string) => 
               android_ripple={{ color: '#00000022' }}
               style={({ pressed }) => [styles.key, pressed && styles.pressed]}
             >
-              <Text style={styles.label}>{key}</Text>
+              {key === '⌫' ? (
+                <MaterialCommunityIcons name="backspace-outline" size={28} color={colors.text} />
+              ) : (
+                <Text style={styles.label}>{key}</Text>
+              )}
             </Pressable>
           ))}
         </View>

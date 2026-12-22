@@ -11,7 +11,7 @@ Make a button for each thing you sell or buy, then tap the buttons to get the to
 
 • Your own buttons with name, price and colour
 • See how many of each item you added
-• Remove the last item, clear all, or type a price
+• Take back one item, clear all, or enter a price
 • Exact decimal calculation
 • World currencies, with African currencies listed first
 • English, Arabic, French, Hausa, Swahili, Yoruba, Portuguese, Indonesian, Malay, Filipino, Thai, Vietnamese

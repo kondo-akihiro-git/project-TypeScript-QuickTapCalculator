@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -52,11 +53,12 @@ export default function CurrencySelectorScreen() {
               style={styles.row}
             >
               <View style={styles.info}>
-                <Text style={styles.name}>{`${selected ? '✓ ' : ''}${item.code} – ${item.names[language]}`}</Text>
+                <Text style={styles.name}>{`${item.code} – ${item.names[language]}`}</Text>
                 <Text style={styles.regions} numberOfLines={2}>
                   {regionNames(item, language).join(', ')}
                 </Text>
               </View>
+              {selected && <MaterialCommunityIcons name="check" size={22} color={colors.text} />}
               <Text style={styles.symbol}>{item.symbol}</Text>
             </Pressable>
           );

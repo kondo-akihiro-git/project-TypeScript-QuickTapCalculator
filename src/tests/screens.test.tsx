@@ -52,13 +52,13 @@ it('加算・Undo・手入力・Clear', async () => {
   await press(/^Item A/);
   await press(/^Item B/);
   expect(total()).toBe('NGN 400.00');
-  expect(screen.getByText('Item A × 2')).toBeTruthy();
-  await press(/Remove last/);
+  expect(screen.getByLabelText('Item A × 2, 200.00')).toBeTruthy();
+  await press(/Back 1/);
   expect(total()).toBe('NGN 200.00');
 
-  await press(/Type price/);
+  await press('Price');
   for (const key of ['2', '5', '0', '.', '5']) await press(key);
-  await press('＋ Add');
+  await press('Add');
   expect(total()).toBe('NGN 450.50');
   await press(/Clear all/);
   expect(total()).toBe('NGN 0.00');
@@ -90,9 +90,11 @@ it('言語と通貨を変更すると画面に反映され保存される', asyn
   await open();
   await press(/Settings/);
   await press(/Language/);
+  await fireEvent.changeText(screen.getByLabelText('Search language'), 'swahili');
+  expect(screen.queryByRole('radio', { name: /Hausa/ })).toBeNull();
   await fireEvent.press(screen.getByRole('radio', { name: /Kiswahili/ }));
   await act(async () => {});
-  expect(screen.getByText('⚙️ Mipangilio')).toBeTruthy();
+  expect(screen.getByText('Mipangilio')).toBeTruthy();
   await press(/Pesa/);
   await fireEvent.changeText(screen.getByLabelText('Tafuta nchi, jina au msimbo'), 'KES');
   await fireEvent.press(screen.getAllByRole('radio')[0]);

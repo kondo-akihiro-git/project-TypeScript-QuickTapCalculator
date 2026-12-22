@@ -110,22 +110,22 @@ def main() -> None:
     tap("Item A, .*")
     tap("Item B, .*")
     find("USD 400\\.00")
-    find("Item A × 2")
+    find("Item A × 2.*")
     shot("01-calculator")
-    tap(".*Remove last")
+    tap("Back 1")
     find("USD 200\\.00")
     step("加算・内訳・直前の取り消し")
 
-    tap("123 Type price")
+    tap("Price")
     for key in "250.5":
         tap(re.escape(key))
     shot("02-manual-entry")
-    tap("＋ Add")
+    tap("Add")
     find("USD 450\\.50")
     step("手入力")
 
-    tap(".*Clear all")
-    tap(".*Clear all\\??$")
+    tap("Clear all")
+    tap("Clear all")
     find("USD 0\\.00")
     step("全消去(確認あり)")
 
@@ -141,10 +141,11 @@ def main() -> None:
     for _ in range(3):
         tap("Water, .*")
     find("USD 0\\.30")
-    find("Water × 3")
+    find("Water × 3.*")
     step("品物の追加・色の使用状況・小数計算")
 
     tap(".*Items")
+    swipe_up()  # 5件目は画面の下にある
     tap("Change item: Water.*")
     type_into("Name", "Tea", clear=8)
     hide_keyboard()

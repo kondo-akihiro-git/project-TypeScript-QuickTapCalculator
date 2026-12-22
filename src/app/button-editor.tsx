@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -89,7 +90,7 @@ export default function ButtonEditorScreen() {
                   onPress={() => setColor(c)}
                   style={[styles.swatch, { backgroundColor: buttonColors[c] }, c === color && styles.selected]}
                 >
-                  {c === color && <Text style={styles.check}>✓</Text>}
+                  {c === color && <MaterialCommunityIcons name="check" size={22} color={colors.text} />}
                   {!!used && (
                     <Text style={styles.used} numberOfLines={2}>
                       {used}
@@ -100,8 +101,8 @@ export default function ButtonEditorScreen() {
             })}
           </View>
 
-          <TextButton label={t('save')} variant="primary" onPress={submit} />
-          {existing && <TextButton label={t('delete')} variant="danger" onPress={confirmDelete} style={styles.delete} />}
+          <TextButton icon="check" label={t('save')} variant="primary" onPress={submit} />
+          {existing && <TextButton icon="trash-can-outline" label={t('delete')} variant="danger" onPress={confirmDelete} style={styles.delete} />}
         </ScrollView>
       </KeyboardAvoidingView>
     </Screen>
@@ -126,7 +127,6 @@ const styles = StyleSheet.create({
   swatches: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
   swatch: { flexGrow: 1, flexBasis: '22%', minHeight: 60, padding: 2, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 3, borderColor: 'transparent' },
   selected: { borderColor: colors.text },
-  check: { color: colors.text, fontWeight: '800', fontSize: 20 },
   used: { color: colors.text, fontSize: 12, textAlign: 'center' },
   delete: { marginTop: 24 },
 });

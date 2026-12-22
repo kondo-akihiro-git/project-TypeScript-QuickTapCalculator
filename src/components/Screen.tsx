@@ -16,7 +16,7 @@ export function Screen({ title, children, showBack = true, actions }: Props) {
   return (
     <SafeAreaView style={[styles.root, { direction: isRtl(settings.languageCode) ? 'rtl' : 'ltr' }]}>
       <View style={styles.header}>
-        {showBack && <TextButton label={t('back')} onPress={() => router.back()} />}
+        {showBack && <TextButton icon={isRtl(settings.languageCode) ? 'arrow-right' : 'arrow-left'} label={t('back')} onPress={() => router.back()} />}
         <Text accessibilityRole="header" style={styles.title} numberOfLines={2}>
           {title}
         </Text>
@@ -30,5 +30,5 @@ export function Screen({ title, children, showBack = true, actions }: Props) {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   header: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 8 },
-  title: { flex: 1, minWidth: 120, fontSize: 20, fontWeight: '700', color: colors.text, textAlign: 'left' },
+  title: { flex: 1, minWidth: 90, fontSize: 20, fontWeight: '700', color: colors.text, textAlign: 'left' },
 });

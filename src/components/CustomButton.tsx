@@ -1,3 +1,4 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { memo } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 
@@ -25,8 +26,9 @@ export const CustomButton = memo(function CustomButton({ button, currencyCode, e
         pressed && styles.pressed,
       ]}
     >
+      {editing && <MaterialCommunityIcons name="pencil" size={20} color={colors.text} />}
       <Text style={styles.name} numberOfLines={2}>
-        {editing ? `✏️ ${button.name}` : button.name}
+        {button.name}
       </Text>
       <Text style={styles.price} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5}>
         <Text style={styles.code}>{`\u2066${currencyCode} `}</Text>

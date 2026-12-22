@@ -32,6 +32,19 @@ export const LANGUAGE_NAMES: Record<LanguageCode, string> = {
   vi: 'Tiếng Việt',
 };
 
+/** 英語名でも検索できるようにする */
+export const LANGUAGE_ENGLISH_NAMES: Record<LanguageCode, string> = {
+  en: 'English', ar: 'Arabic', fr: 'French', ha: 'Hausa', sw: 'Swahili', yo: 'Yoruba', pt: 'Portuguese',
+  fil: 'Filipino Tagalog', id: 'Indonesian', ms: 'Malay', th: 'Thai', vi: 'Vietnamese',
+};
+
+/** 大文字小文字と声調記号を無視して、自称・英語名・コードで探す */
+export function matchesLanguage(code: LanguageCode, query: string): boolean {
+  const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const q = plain(query.trim());
+  return !q || [LANGUAGE_NAMES[code], LANGUAGE_ENGLISH_NAMES[code], code].some((name) => plain(name).includes(q));
+}
+
 /** 選択画面の固定順。見出し内は自称のアルファベット順(ラテン文字以外は後ろ)。 */
 export const LANGUAGE_SECTIONS: { title: TranslationKey | null; codes: LanguageCode[] }[] = [
   { title: null, codes: ['en'] },
