@@ -1,57 +1,43 @@
-# ポチたし電卓 / QuickTap Calculator
+# ポチたし電卓(QuickTap Calculator)
 
-登録したボタンを押すだけで合計できる、オフライン専用のAndroid電卓。広告なし。
-仕様: [docs/SPEC.md](docs/SPEC.md) / 計画: [docs/PLAN.md](docs/PLAN.md)
+## アプリ概要
 
-## 開発
-Node 22 と JDK 17以上が必要。
+**品物のボタンを押すだけで合計が出る**、Android の電卓です。  
+市場や小さなお店で、何が何個で合計いくらかを、そのままお客さんに読み上げられます。  
+英語がはじめての人向けに、やさしい単語と同じ形の記号を使っています。通信も広告もありません。
 
-```bash
-npm install
-```
+**ダウンロード:** [Releases](https://github.com/kondo-akihiro-git/quicktap-calculator/releases) の APK(Android 7 以上)
 
-```bash
-npm test
-```
+主な機能
+- 自分の品物ボタン(名前・値段・12色)。使っている色には品物名が出る
+- 合計の下に「何が何個」の明細。位置は固定で、ボタンが動かない
+- 1つ戻す、全部消す、値段の手入力
+- 12言語・世界の通貨(どちらも検索できる)。アフリカと東南アジアを先に表示
+- 小数の誤差が出ない計算。データは端末の中だけ
 
-```bash
-npm run typecheck
-```
+---
 
-エミュレーターの結合テスト(APKを入れて機内モードにしてから。アプリのデータは消える):
+## 主な画面
 
-```bash
-python3 scripts/e2e_android.py
-```
+- `合計` : 品物を押すと、合計と明細が出ます
 
-## リリースAPKのローカルビルド
-`android/` は生成物(Git管理外)。
+<kbd><img width="300" alt="合計の画面" src="docs/store/screenshots/01-calculator.png" /></kbd>
+</br></br>
 
-```bash
-npx expo prebuild -p android
-```
+- `品物の追加` : 色を選ぶときに、使用中の品物が分かります
 
-```bash
-cd android && ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
-```
+<kbd><img width="300" alt="品物の追加" src="docs/store/screenshots/03-button-editor.png" /></kbd>
+</br></br>
 
-出力: `android/app/build/outputs/apk/release/app-release.apk`。
-署名はデバッグ鍵なので**配布用ではない**。公開する場合は専用の署名鍵を作り(リポジトリに入れない)、
-`./gradlew bundleRelease` でAABを作る。全CPU向けは `-PreactNativeArchitectures` を外す。
+- `言語の選択` : 通貨の選択と同じ形です
 
-## データと素材
-- 通貨データの再生成: `npm run data`([出典](docs/DATA_SOURCES.md))
-- アイコン・スプラッシュの再生成: `node scripts/generate-assets.mjs`
-- 公開用の文面・画像: [docs/store/](docs/store/listing.md)
-- CI/CDとストア公開: [docs/RELEASE.md](docs/RELEASE.md)
+<kbd><img width="300" alt="言語の選択" src="docs/store/screenshots/06-language.png" /></kbd>
+</br></br>
 
-## 有料版を足す場合
-分岐点は `src/features/entitlements.ts` の1か所。購入状態は Google Play の購入情報から作る。
+---
 
-## 仕様からの変更(2026-12-22の依頼)
-音と振動は削除。言語に東南アジア5言語を追加(計12)。通貨はアフリカ → 東南アジア → よく使う → その他の固定順。
-ボタンは淡い12色(色相順)で、使用中の色に品物名を表示。合計の下に内訳を表示。
+## 使用技術
+TypeScript / React Native(Expo)/ Expo Router / SQLite / Jest / GitHub Actions
 
-## 未確認・未実施
-- Android実機、TalkBack、en以外の翻訳のネイティブ確認
-- 署名鍵の登録とGoogle Playへの申請
+## 開発者向け
+動かし方・検証は [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、引き継ぎは [docs/HANDOFF.md](docs/HANDOFF.md) を見てください。
