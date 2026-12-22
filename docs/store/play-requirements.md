@@ -8,7 +8,7 @@
 | 広告 / アプリ内購入 | なし / なし |
 | コンテンツレーティング | 質問票は全て「いいえ」で全年齢の想定(判定はConsoleで行う) |
 | 対象ユーザー | 13歳以上を推奨(子ども向けにしない) |
-| プライバシーポリシー | [公開URL](https://github.com/kondo-akihiro-git/quicktap-calculator/blob/main/docs/store/privacy-policy.md) |
+| プライバシーポリシー | [公開URL](https://github.com/kondo-akihiro-git/project-TypeScript-QuickTapCalculator/blob/main/docs/store/privacy-policy.md) |
 | 新しい個人アカウントは公開前にテスター12人・14日間のクローズドテストが必要([公式](https://support.google.com/googleplay/android-developer/answer/14151465)) | 未実施 |
 
 Consoleの登録・本人確認・規約同意・公開操作は本人のみが行う(未実施)。
