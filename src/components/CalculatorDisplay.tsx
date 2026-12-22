@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, ScrollViewInstance, StyleSheet, Text, View } from 'react-native';
 
 import type { Line } from '../features/calculator/calculatorTypes';
 import { formatNumber } from '../utils/currencyFormatter';
@@ -9,7 +9,7 @@ type Props = { label: string; currencyCode: string; total: bigint; lines: Line[]
 
 /** 合計と「何が何個か」。内訳はそのまま読み上げてお客さんに説明できる形にする。 */
 export function CalculatorDisplay({ label, currencyCode, total, lines }: Props) {
-  const list = useRef<ScrollView>(null);
+  const list = useRef<ScrollViewInstance>(null);
   return (
     <View style={styles.box}>
       <Text style={styles.label}>{label}</Text>
