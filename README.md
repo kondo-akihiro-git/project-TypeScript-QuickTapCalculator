@@ -6,7 +6,12 @@
 市場や小さなお店で、何が何個で合計いくらかを、そのままお客さんに読み上げられます。  
 英語がはじめての人向けに、やさしい単語と同じ形の記号を使っています。通信も広告もありません。
 
-**ダウンロード:** [Releases](https://github.com/kondo-akihiro-git/quicktap-calculator/releases) の APK(Android 7 以上)
+対応: Android 7 以上  
+GitHub Releases で APK を公開中です(テスト版)。
+
+公開URL: https://github.com/kondo-akihiro-git/project-TypeScript-QuickTapCalculator/releases
+
+</br>
 
 主な機能
 - 自分の品物ボタン(名前・値段・12色)。使っている色には品物名が出る
@@ -37,7 +42,7 @@
 ---
 
 ## 使用技術
-TypeScript / React Native(Expo)/ Expo Router / SQLite / Jest / GitHub Actions
+TypeScript / React Native / Expo(Expo Router・SQLite)/ Jest / GitHub Actions
 
 ## 開発者向け
-動かし方・検証は [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、引き継ぎは [docs/HANDOFF.md](docs/HANDOFF.md) を見てください。
+動かし方・検証・資料の一覧は [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)、引き継ぎは [docs/HANDOFF.md](docs/HANDOFF.md) を見てください。
