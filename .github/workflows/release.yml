@@ -1,5 +1,6 @@
-# v1.2.3 のようなタグを push すると、署名付きAABを作って Google Play の内部テストに送る。
-# 秘密情報が未登録の間は何も配布せず、警告を出して終わる。
+# v1.2.3 のようなタグを push すると、APK を GitHub Releases に添付する。
+# 署名鍵が未登録の間はテスト用署名の pre-release になる。鍵があれば署名付き APK と AAB を出し、
+# Play のサービスアカウントもあれば内部テストへ送る。
 name: Release
 
 on:
@@ -16,9 +17,6 @@ jobs:
       HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
       HAS_PLAY: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
     steps:
-      - name: Check signing key
-        if: env.HAS_KEY != 'true'
-        run: echo "::warning::署名鍵が未登録のためリリースしません(docs/RELEASE.md)"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
@@ -35,24 +33,38 @@ jobs:
         run: |
           node -e "const f=require('./app.json');f.expo.version=process.env.GITHUB_REF_NAME.slice(1);f.expo.android.versionCode=Number(process.env.GITHUB_RUN_NUMBER);require('fs').writeFileSync('app.json',JSON.stringify(f,null,2))"
       - run: npx expo prebuild -p android --no-install
-      - name: Build signed AAB
-        if: env.HAS_KEY == 'true'
+      - name: Build
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          tasks=assembleRelease
+          signing=()
+          if [ "$HAS_KEY" = true ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            tasks="assembleRelease bundleRelease"
+            signing=(
+              -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks"
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD"
+              -Pandroid.injected.signing.key.alias=upload
+              -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
+            )
+          fi
           cd android
-          ./gradlew bundleRelease \
-            -Pandroid.injected.signing.store.file="$RUNNER_TEMP/upload.jks" \
-            -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
-            -Pandroid.injected.signing.key.alias=upload \
-            -Pandroid.injected.signing.key.password="$KEYSTORE_PASSWORD"
-      - name: Attach AAB to GitHub release
-        if: env.HAS_KEY == 'true'
+          # 32bit 端末でも入るように2種類のCPUを含める
+          ./gradlew $tasks -PreactNativeArchitectures=armeabi-v7a,arm64-v8a "${signing[@]}"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/quicktap-$GITHUB_REF_NAME.apk"
+      - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" android/app/build/outputs/bundle/release/app-release.aab --generate-notes
+        run: |
+          apk="$RUNNER_TEMP/quicktap-$GITHUB_REF_NAME.apk"
+          if [ "$HAS_KEY" = true ]; then
+            gh release create "$GITHUB_REF_NAME" "$apk" android/app/build/outputs/bundle/release/app-release.aab --generate-notes
+          else
+            gh release create "$GITHUB_REF_NAME" "$apk" --prerelease --generate-notes \
+              --notes "テスト版です。テスト用の署名のため、正式版に移るときは一度アンインストールが必要です。"
+          fi
       - name: Upload to Google Play (internal testing)
         if: env.HAS_KEY == 'true' && env.HAS_PLAY == 'true'
         uses: r0adkll/upload-google-play@v1
