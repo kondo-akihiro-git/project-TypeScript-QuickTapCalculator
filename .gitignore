@@ -1,0 +1,10 @@
+node_modules/
+.expo/
+dist/
+android/
+ios/
+*.log
+.claude/
+coverage/
+expo-env.d.ts
+scripts/source/
